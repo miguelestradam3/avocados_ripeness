@@ -7,13 +7,13 @@ This project demonstrates how to build a machine learning model that predicts th
 ## 📌 Features
 
 - Exploratory Data Analysis (EDA)
-- Data visualization with Seaborn
-- Feature encoding using LabelEncoder
-- Feature scaling with StandardScaler
-- Train/Test split
-- Logistic Regression classifier
-- Model performance evaluation
-- Confusion matrix and classification report
+- Data visualization with Seaborn and Matplotlib
+- Target encoding with `LabelEncoder` and categorical encoding with `OneHotEncoder`
+- Feature scaling with `StandardScaler` inside a `ColumnTransformer` + `Pipeline`
+- Stratified Train/Test split
+- Multiclass Logistic Regression classifier
+- Permutation feature importance and multiclass coefficient analysis
+- Confusion matrix, classification report, accuracy, and log loss
 
 ---
 
@@ -25,7 +25,6 @@ This project demonstrates how to build a machine learning model that predicts th
 - Seaborn
 - Matplotlib
 - Scikit-learn
-- imbalanced-learn (SMOTE)
 - Jupyter Notebook
 
 ---
@@ -38,7 +37,6 @@ numpy
 seaborn
 matplotlib
 scikit-learn
-imbalanced-learn
 ```
 
 ---
@@ -78,12 +76,12 @@ The notebook performs the following steps:
 
 - Load the dataset
 - Explore and visualize the data
-- Encode categorical variables using `LabelEncoder`
-- Balance the dataset using **SMOTE**
-- Standardize numerical features with `StandardScaler`
-- Split the dataset into training and testing sets
-- Train a **Logistic Regression** model
-- Generate predictions
+- Encode target labels (`ripeness`) using `LabelEncoder`
+- Split the dataset into stratified training and testing sets
+- Standardize numerical features (`StandardScaler`) and one-hot encode `color_category` (`OneHotEncoder`) inside a `Pipeline`
+- Train a multiclass **Logistic Regression** model
+- Generate predictions and predicted probabilities
+- Inspect permutation feature importance and per-class coefficients
 - Evaluate model performance
 
 ---
@@ -93,11 +91,10 @@ The notebook performs the following steps:
 The trained model is evaluated using:
 
 - Accuracy Score
+- Log Loss
 - Confusion Matrix
 - Classification Report
-- Mean Squared Error (MSE)
-- Mean Absolute Error (MAE)
-- R² Score
+- Permutation Feature Importance (Multiclass ROC-AUC)
 
 ---
 
@@ -108,7 +105,7 @@ The trained model is evaluated using:
 Install them manually:
 
 ```bash
-pip install pandas numpy seaborn matplotlib scikit-learn imbalanced-learn
+pip install pandas numpy seaborn matplotlib scikit-learn
 ```
 
 ---
@@ -137,11 +134,10 @@ This project demonstrates how to:
 
 - Explore tabular datasets
 - Visualize feature relationships
-- Encode categorical variables
-- Handle imbalanced datasets with SMOTE
-- Standardize features for machine learning
-- Train a Logistic Regression classifier
-- Evaluate classification performance using standard metrics
+- Encode target labels and nominal categorical features properly (`LabelEncoder` + `OneHotEncoder`)
+- Prevent data leakage by combining `StandardScaler` and `OneHotEncoder` in a `ColumnTransformer` + `Pipeline`
+- Train a multiclass Logistic Regression classifier
+- Evaluate classification performance using appropriate classification metrics
 
 ---
 
